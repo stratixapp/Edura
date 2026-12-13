@@ -1,2 +1,0 @@
-// Runs before the page paints so the chosen theme never flashes. Kept as a file (not inline) because the CSP blocks inline scripts.
-(function(){var t='sand';try{var s=localStorage.getItem('edura.theme');if(s==='white'||s==='dark'||s==='sand')t=s}catch(e){}document.documentElement.setAttribute('data-theme',t);var c={sand:'#F2E8D5',white:'#FFFFFF',dark:'#0A1224'}[t];var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)})()
