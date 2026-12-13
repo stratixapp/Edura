@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">EDURA</string>
-    <string name="title_activity_main">EDURA</string>
-    <string name="package_name">com.edura.learning</string>
-    <string name="custom_url_scheme">com.edura.learning</string>
-</resources>
