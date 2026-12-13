@@ -31,13 +31,14 @@ export function Login() {
     <p className="center2"><Link to="/forgot">Forgot password?</Link></p><p className="mut center2">New here? <Link to="/signup">Create account</Link></p></Shell>
 }
 export function Signup() {
-  const nav = useNavigate(); const [f, setF] = useState({name: '', username: '', email: '', pw: '', pc: ''}); const [er, setEr] = useState<Record<string, string>>({}); const [busy, setBusy] = useState(false); const [ua, setUa] = useState<'' | 'ok' | 'taken'>(''); const [agree, setAgree] = useState(false)
+  const nav = useNavigate(); const [f, setF] = useState({name: '', username: '', email: '', pw: '', pc: ''}); const [er, setEr] = useState<Record<string, string>>({}); const [busy, setBusy] = useState(false); const [ua, setUa] = useState<'' | 'ok' | 'taken' | 'error'>(''); const [agree, setAgree] = useState(false)
   const set = (k: keyof typeof f) => (v: string) => setF(s => ({...s, [k]: v}))
   const score = (f.pw.length > 7 ? 1 : 0) + (/\d/.test(f.pw) ? 1 : 0) + (/[A-Z]/.test(f.pw) ? 1 : 0) + (/[^\w]/.test(f.pw) ? 1 : 0)
   useEffect(() => {
     setUa(''); const u = f.username.toLowerCase(); if (!/^[a-z0-9_]{3,20}$/.test(u)) return
-    const t = setTimeout(async () => { const {data} = await supabase.rpc('is_username_available', {u}); setUa(data ? 'ok' : 'taken') }, 400)
-    return () => clearTimeout(t)
+    let live = true
+    const t = setTimeout(async () => { const {data, error} = await supabase.rpc('is_username_available', {u}); if (live) setUa(error ? 'error' : data ? 'ok' : 'taken') }, 400)
+    return () => { live = false; clearTimeout(t) }
   }, [f.username])
   async function submit(e: FormEvent) {
     e.preventDefault(); const x: Record<string, string> = {}
@@ -56,13 +57,13 @@ export function Signup() {
   }
   return <Shell title="Create account"><form onSubmit={submit} noValidate>{er.form && <div className="card err" role="alert">{er.form}</div>}
     <Field label="Full name" name="name" autoComplete="name" value={f.name} onChange={e => set('name')(e.target.value)} error={er.name}/>
-    <Field label="Username" name="username" autoComplete="username" value={f.username} onChange={e => set('username')(e.target.value)} error={er.username}/>
-    {ua === 'ok' && <div className="ok">✓ Username available</div>}{ua === 'taken' && <div className="err">✕ Username already taken</div>}
+    <Field label="Username" name="username" autoComplete="username" value={f.username} onChange={e => { set('username')(e.target.value.trim()); setEr(x => ({...x, username: ''})) }} autoCapitalize="none" error={er.username}/>
+    {ua === 'ok' && <div className="ok">✓ Username available</div>}{ua === 'taken' && <div className="err">✕ Username already taken</div>}{ua === 'error' && <div className="err">Could not reach the server to check this name. Check your connection or the database setup.</div>}
     <Field label="Email" name="email" type="email" autoComplete="email" value={f.email} onChange={e => set('email')(e.target.value)} error={er.email}/>
     <Password label="Password" name="pw" autoComplete="new-password" value={f.pw} onChange={set('pw')} error={er.pw}/>
     <div className="bar"><i style={{width: score * 25 + '%'}}/></div><div className="mut small">{f.pw ? ['Weak', 'Weak', 'Fair', 'Good', 'Strong'][score] : ''}</div>
     <Password label="Confirm password" name="pc" autoComplete="new-password" value={f.pc} onChange={set('pc')} error={er.pc}/>
-    <label className="row" style={{fontWeight: 400, marginTop: 14, alignItems: 'flex-start'}}><input type="checkbox" checked={agree} aria-describedby={er.agree ? 'agree-e' : undefined} onChange={e => setAgree(e.target.checked)} style={{marginTop: 4}}/><span>I am 18 or older and I agree to the <a href="/legal/terms" target="_blank" rel="noopener">Terms</a> and <a href="/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>{er.agree && <div id="agree-e" className="err" role="alert">✕ {er.agree}</div>}
+    <label className="row" style={{fontWeight: 400, marginTop: 14, alignItems: 'flex-start'}}><input type="checkbox" checked={agree} aria-describedby={er.agree ? 'agree-e' : undefined} onChange={e => setAgree(e.target.checked)} style={{marginTop: 4}}/><span>I am 18 or older and I agree to the <a href={`${import.meta.env.BASE_URL}legal/terms`} target="_blank" rel="noopener">Terms</a> and <a href={`${import.meta.env.BASE_URL}legal/privacy`} target="_blank" rel="noopener">Privacy Policy</a>.</span></label>{er.agree && <div id="agree-e" className="err" role="alert">✕ {er.agree}</div>}
     <button className="btn" disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button></form><Quote/></Shell>
 }
 export function Verify() {

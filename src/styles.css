@@ -1,7 +1,7 @@
 /* Three themes. Default is Sand; the switch lives in the header, the desktop sidebar and Settings > Appearance.
    --page = background behind everything, --bg = cards / bars / inputs, --blb = filled primary buttons (white text), --bl = blue used as text */
-:root,:root[data-theme="sand"]{color-scheme:light;--page:#F2E8D5;--bg:#FBF6EA;--sf:#EFE4CE;--ink:#0B1B3A;--mut:#5A6074;--bd:#E0D2B8;--bl:#B93A0A;--blb:#C2410C;--bs:#FBE8DB;--rd:#B3261E;--ok:#17703F}
-:root[data-theme="white"]{color-scheme:light;--page:#FFFFFF;--bg:#FFFFFF;--sf:#F5F7FA;--ink:#0B1B3A;--mut:#5B677F;--bd:#E3E8F0;--bl:#B93A0A;--blb:#C2410C;--bs:#FDEBDD;--rd:#C62828;--ok:#1B7F4B}
+:root[data-theme="sand"]{color-scheme:light;--page:#F2E8D5;--bg:#FBF6EA;--sf:#EFE4CE;--ink:#0B1B3A;--mut:#5A6074;--bd:#E0D2B8;--bl:#B93A0A;--blb:#C2410C;--bs:#FBE8DB;--rd:#B3261E;--ok:#17703F}
+:root,:root[data-theme="white"]{color-scheme:light;--page:#FFFFFF;--bg:#FFFFFF;--sf:#F5F7FA;--ink:#0B1B3A;--mut:#5B677F;--bd:#E3E8F0;--bl:#B93A0A;--blb:#C2410C;--bs:#FDEBDD;--rd:#C62828;--ok:#1B7F4B}
 :root[data-theme="dark"]{color-scheme:dark;--page:#0A1224;--bg:#0F1930;--sf:#0A1224;--ink:#EAF0FB;--mut:#93A0BB;--bd:#233252;--bl:#FDA774;--blb:#C2410C;--bs:#2A1A18;--rd:#F2766B;--ok:#4CC38A}
 html{background:var(--page)}
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink)}

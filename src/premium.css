@@ -26,3 +26,12 @@ html:not([data-wall]) body:has(.auth){background:radial-gradient(90% 50% at 0 0,
 .thread{gap:12px;padding:12px 4px;border-bottom:1px solid var(--bd);text-decoration:none;color:inherit}.thread.new .trunc{color:var(--ink);font-weight:700}
 .msgs .bub{border-radius:18px 18px 18px 5px;box-shadow:0 1px 2px #0002}.msgs .bub.me{border-radius:18px 18px 5px 18px;background:linear-gradient(135deg,#1D4ED8,#0369A1);border-color:transparent;color:#fff}
 .bub.me .mut,.bub.me .link,.bub.me a,.bub.me .small{color:#E0F2FE}.composer-bar .in{border-radius:22px}.composer-bar .btn.sm{border-radius:22px}
+.intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px;background:#000;color:#fff;text-align:center}
+.intro img{width:min(260px,62vw);animation:introLogo 1s cubic-bezier(.2,.8,.2,1) both}
+.intro p{margin:0;max-width:420px;min-height:4em;font-size:clamp(20px,5vw,28px);font-weight:700;line-height:1.35;animation:introText .7s ease both}
+.intro .dots{display:flex;gap:8px}.intro .dots i{width:8px;height:8px;border-radius:8px;background:#fff4;transition:width .3s}.intro .dots i.on{width:28px;background:#0EA5E9}
+.intro button{background:none;border:1px solid #fff5;color:#fff;border-radius:20px;padding:8px 22px;font:inherit;cursor:pointer}
+@keyframes introLogo{from{opacity:0;transform:scale(.7) translateY(20px)}}@keyframes introText{from{opacity:0;transform:translateY(16px)}}
+.auth{max-width:440px;margin:0 auto;animation:introText .5s ease both}.auth .in{min-height:50px;border-radius:14px}.auth .btn{min-height:52px;font-weight:700;font-size:15px}
+.auth .glass{border-radius:28px;padding:26px 22px}.auth h1{text-align:center;letter-spacing:-.02em}
+@media(prefers-reduced-motion:reduce){.intro *,.auth{animation:none}}
