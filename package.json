@@ -1,0 +1,43 @@
+{
+  "name": "edura",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test:db": "bash supabase/tests/run.sh",
+    "test:functions": "cd supabase/functions && deno test --allow-env --no-check",
+    "check:functions": "cd supabase/functions && deno check */index.ts",
+    "assets": "python3 scripts/gen_brand_assets.py",
+    "cap:sync": "tsc && vite build --base=/ && cap sync android",
+    "android:open": "cap open android",
+    "android:bundle": "npm run cap:sync && cd android && ./gradlew bundleRelease",
+    "setup": "node scripts/setup-env.mjs",
+    "sql:all": "bash scripts/build-all-sql.sh",
+    "test:db:classic": "MODE=classic bash supabase/tests/run.sh"
+  },
+  "dependencies": {
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.5.3",
+    "@capacitor/push-notifications": "^8.1.3",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
+    "@supabase/supabase-js": "^2.45.0",
+    "livekit-client": "^2.22.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/cli": "^8.5.3",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  }
+}
