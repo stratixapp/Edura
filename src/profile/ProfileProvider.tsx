@@ -7,12 +7,12 @@ const C = createContext<Ctx>(null!)
 export const useProfile = () => useContext(C)
 export function ProfileProvider({children}: {children: ReactNode}) {
   const {session} = useAuth(); const uid = session?.user.id
-  const [profile, setProfile] = useState<Profile | null>(null); const [loading, setLoading] = useState(true); const [error, setError] = useState(false)
+  const [owner, setOwner] = useState<string>(); const [profile, setProfile] = useState<Profile | null>(null); const [loading, setLoading] = useState(true); const [error, setError] = useState(false)
   const refresh = useCallback(async () => {
     if (!uid) { setProfile(null); setLoading(false); return }
-    setLoading(true); setError(false)
+    setError(false)
     const {data, error} = await supabase.from('profiles').select('*').eq('id', uid).single()
-    setProfile(error ? null : (data as Profile)); setError(!!error); setLoading(false)
+    setProfile(error ? null : (data as Profile)); setError(!!error); setLoading(false); setOwner(uid)
   }, [uid])
   useEffect(() => { refresh() }, [refresh])
   const update = async (patch: Partial<Profile>) => {
@@ -21,5 +21,5 @@ export function ProfileProvider({children}: {children: ReactNode}) {
     if (error) return error.message
     setProfile(data as Profile); return null
   }
-  return <C.Provider value={{profile, loading, error, refresh, update}}>{children}</C.Provider>
+  return <C.Provider value={{profile, loading: loading || owner !== uid, error, refresh, update}}>{children}</C.Provider>
 }

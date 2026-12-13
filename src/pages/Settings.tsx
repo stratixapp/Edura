@@ -60,10 +60,10 @@ export function Settings() {
     <h2 className="h2">Account</h2><p className="mut">Signed in as {email}</p>
     <form onSubmit={mail} noValidate><Field label="Change email" name="newemail" type="email" value={em} error={ne} onChange={e => setEm(e.target.value)}/><button className="btn o sm" style={{marginTop: 8}}>Update email</button>{emsg && <div className="ok" role="status">✓ {emsg}</div>}</form>
     <h2 className="h2">Security</h2>
-    <form onSubmit={pass} noValidate><Field label="Current password" name="cur" type="password" autoComplete="current-password" value={pw.cur} onChange={e => setPw({...pw, cur: e.target.value})}/>
+    {session?.user.identities?.some(i => i.provider === 'email') ? <form onSubmit={pass} noValidate><Field label="Current password" name="cur" type="password" autoComplete="current-password" value={pw.cur} onChange={e => setPw({...pw, cur: e.target.value})}/>
       <Field label="New password" name="nxt" type="password" autoComplete="new-password" value={pw.next} onChange={e => setPw({...pw, next: e.target.value})}/>
       <Field label="Confirm new password" name="cnf" type="password" autoComplete="new-password" value={pw.conf} error={pe} onChange={e => setPw({...pw, conf: e.target.value})}/>
-      <button className="btn o sm" style={{marginTop: 8}}>Change password</button>{pm && <div className="ok" role="status">✓ {pm}</div>}</form>
+      <button className="btn o sm" style={{marginTop: 8}}>Change password</button>{pm && <div className="ok" role="status">✓ {pm}</div>}</form> : <p className="mut">You sign in with Google. Manage your password in your Google account.</p>}
     <button className="li" onClick={async () => { setSm(''); try { await signOutOthers(); setSm('Signed out of other devices.') } catch { setSm('Could not sign out other devices.') } }}><span>Sign out of other devices</span><span>›</span></button>{sm && <div className="mut small" role="status">{sm}</div>}
     <h3 className="h2" style={{fontSize: 14}}>Two-factor authentication</h3><TwoFactor/>
     <h2 className="h2">Help and legal</h2>

@@ -4,7 +4,7 @@ import {createRoot} from 'react-dom/client'
 import {BrowserRouter, Routes, Route, Navigate, Outlet, useLocation, useNavigate} from 'react-router-dom'
 import {AuthProvider, useAuth} from './auth/AuthProvider'
 import {ProfileProvider, useProfile} from './profile/ProfileProvider'
-import {Welcome, Login, Signup, Verify, Forgot, Reset} from './pages/Auth'
+import {Welcome, Login, Forgot, Reset} from './pages/Auth'
 import {Onboarding} from './pages/Onboarding'
 import {ProfilePage} from './pages/ProfilePage'
 import {EditProfile} from './pages/EditProfile'
@@ -62,7 +62,7 @@ function NativeBridge() { const nav = useNavigate(); useEffect(() => { let off =
 function Public() { const {session, loading} = useAuth(); if (loading) return null; return session ? <Navigate to="/" replace/> : <Outlet/> }
 createRoot(document.getElementById('root')!).render(
   !isConfigured ? <SetupHelp/> : <React.StrictMode><AuthProvider><ProfileProvider><ErrorBoundary><><Intro/><BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}><NativeBridge/><Suspense fallback={<Splash/>}><Routes>
-    <Route element={<Public/>}><Route path="/welcome" element={<Welcome/>}/><Route path="/login" element={<Login/>}/><Route path="/signup" element={<Signup/>}/><Route path="/verify" element={<Verify/>}/><Route path="/forgot" element={<Forgot/>}/></Route>
+    <Route element={<Public/>}><Route path="/welcome" element={<Welcome/>}/><Route path="/login" element={<Login/>}/><Route path="/signup" element={<Navigate to="/login" replace/>}/><Route path="/forgot" element={<Forgot/>}/></Route>
     <Route path="/reset" element={<Reset/>}/><Route path="/mfa" element={<MfaChallenge/>}/><Route path="/account-deleted" element={<AccountDeleted/>}/>
     <Route element={<Private/>}><Route path="/onboarding" element={<Onboarding/>}/><Route element={<RealtimeLayout/>}><Route path="/chat/:id" element={<Chat/>}/><Route element={<AppLayout/>}><Route path="/" element={<Home/>}/><Route path="/hub" element={<Hub/>}/><Route path="/help" element={<Help/>}/><Route path="/saved" element={<Saved/>}/><Route path="/notes" element={<Notes/>}/><Route path="/notes/new" element={<UploadNote/>}/><Route path="/classes" element={<Classes/>}/><Route path="/classes/new" element={<CreateClass/>}/><Route path="/classes/:id" element={<ClassPage/>}/><Route path="/groups" element={<Groups/>}/><Route path="/groups/new" element={<CreateGroup/>}/><Route path="/groups/:id" element={<GroupPage/>}/><Route path="/groups/:id/voice" element={<VoiceRoom/>}/><Route path="/messages" element={<Messages/>}/><Route path="/search" element={<Search/>}/><Route path="/discover" element={<Discover/>}/><Route path="/settings" element={<Settings/>}/><Route path="/settings/delete" element={<DeleteAccount/>}/><Route path="/moderation" element={<Moderation/>}/><Route path="/legal/:doc" element={<Legal/>}/><Route path="/notifications" element={<Notifications/>}/><Route path="/create" element={<Create/>}/><Route path="/spark/new" element={<NewSpark/>}/><Route path="/post/:id" element={<PostPage/>}/><Route path="/u/:username" element={<PublicProfile/>}/><Route path="/profile" element={<ProfilePage/>}/><Route path="/profile/edit" element={<EditProfile/>}/></Route></Route></Route>
     <Route path="*" element={<Navigate to="/welcome" replace/>}/>

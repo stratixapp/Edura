@@ -7,7 +7,7 @@ const FAQ: [string, string][] = [
   ['How do I change the wallpaper?', 'Go to Settings, then Wallpaper. Best image size is 1080 × 2400 pixels.'],
   ['Is the subscription paid?', 'No. Subscriber live classes are free right now.'],
   ['How do I report or block someone?', 'Use the menu on their post, comment or profile and choose Report or Block.'],
-  ['I forgot my password', 'Log out and tap Forgot password on the login screen.'],
+  ['I forgot my password', 'Google accounts manage the password with Google. For an older email account, open the email login and tap Forgot password.'],
   ['How do I delete my account?', 'Go to Settings, then Delete account.']]
 const MAIL = 'stratixapp@gmail.com'
 export function Help() {

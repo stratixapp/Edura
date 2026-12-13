@@ -35,3 +35,4 @@ html:not([data-wall]) body:has(.auth){background:radial-gradient(90% 50% at 0 0,
 .auth{max-width:440px;margin:0 auto;animation:introText .5s ease both}.auth .in{min-height:50px;border-radius:14px}.auth .btn{min-height:52px;font-weight:700;font-size:15px}
 .auth .glass{border-radius:28px;padding:26px 22px}.auth h1{text-align:center;letter-spacing:-.02em}
 @media(prefers-reduced-motion:reduce){.intro *,.auth{animation:none}}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;margin:12px 0;border:1px solid #747775;border-radius:28px;background:#fff;color:#1F1F1F;font:500 15px/20px Roboto,system-ui,sans-serif;cursor:pointer}.gbtn svg{width:20px;height:20px}.gbtn:disabled{opacity:.7}
